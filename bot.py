@@ -14,7 +14,9 @@ perguntas = [
         "resposta": "Flamengo"
     },
     {
-        "pergunta": "Em qual anime o protagonista quer se tornar o rei dos piratas?",
+        "pergunta": (
+            "Em qual anime o protagonista quer se tornar o rei dos piratas?"
+        ),
         "resposta": "One Piece"
     },
     {
@@ -25,29 +27,42 @@ perguntas = [
 
 pontuacoes = {}
 
+
 @bot.event
 async def on_ready():
     print(f"Bot conectado como {bot.user}")
 
+
 @bot.command()
 async def quiz(ctx):
     pergunta_sorteada = random.choice(perguntas)
-    await ctx.send(pergunta_sorteada["pergunta"])
-    
+    await ctx.send(
+        pergunta_sorteada["pergunta"]
+    )
+
     def verificar_resposta(mensagem):
-        return mensagem.author == ctx.author and mensagem.channel == ctx.channel
-    
-    msg = await bot.wait_for("message", check=verificar_resposta)
-    
+        return (
+            mensagem.author == ctx.author
+            and mensagem.channel == ctx.channel
+        )
+
+    msg = await bot.wait_for(
+        "message",
+        check=verificar_resposta
+    )
+
     if msg.content.lower() == pergunta_sorteada["resposta"].lower():
-        await ctx.send(" Resposta certa! +1 ponto")
+        await ctx.send("Resposta certa! +1 ponto")
         pontuacoes[ctx.author.id] = pontuacoes.get(ctx.author.id, 0) + 1
     else:
-        await ctx.send(f" Errado! A resposta certa era: {pergunta_sorteada['resposta']}")
+        await ctx.send(
+            f" Errado! A resposta certa era: {pergunta_sorteada['resposta']}"
+        )
+
 
 @bot.command()
 async def pontos(ctx):
     pontos = pontuacoes.get(ctx.author.id, 0)
     await ctx.send(f"Você tem {pontos} ponto(s)!")
 
- bot.run("SEU_TOKEN_AQUI")
+bot.run("SEU_TOKEN_AQUI")
