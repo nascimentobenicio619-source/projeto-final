@@ -1,0 +1,27 @@
+Gênio Quiz no Discord
+
+Autor: Benício N. Coelho
+Descrição do projeto
+
+O Gênio Quiz é um bot desenvolvido em Python para realizar quizzes de conhecimentos gerais dentro do Discord. Os jogadores escolhem uma dificuldade e respondem às perguntas por meio de botões.
+Funções e recursos
+- Inicia o quiz com o comando !quiz.
+- Oferece quatro níveis: Fácil, Médio, Difícil e Impossível.
+- Apresenta cinco perguntas de múltipla escolha por nível.
+- Permite responder usando os botões A, B, C e D.
+- Informa se a resposta está correta e revela a alternativa certa quando o jogador erra.
+- Soma pontos de acordo com a dificuldade e apresenta a pontuação final.
+- Impede que outra pessoa responda à pergunta iniciada por um jogador.
+Demonstração de como o projeto funciona
+- O jogador digita !quiz em um canal do Discord.
+- O bot mostra os níveis disponíveis.
+- O jogador escolhe uma dificuldade.
+- O bot apresenta as perguntas e as alternativas em botões.
+- Após cada resposta, o bot informa o resultado e mostra a próxima pergunta.
+- No final, o bot exibe a pontuação total.
+Feedback
+
+O quiz deixa a interação no servidor mais divertida e ajuda os jogadores a testar seus conhecimentos. Os botões facilitam as respostas, e os níveis tornam o jogo acessível para diferentes dificuldades.
+Conclusão
+
+O projeto demonstra como utilizar Python e a biblioteca discord.py para criar um bot interativo no Discord. Como melhorias futuras, podem ser adicionadas mais perguntas, novas categorias e um placar geral dos jogadores.
